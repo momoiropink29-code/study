@@ -370,13 +370,28 @@ details.fold[open]{padding-bottom:16px}
 .pb.ok{background:#FFEFF5;box-shadow:0 4px 0 #FFC7DB;color:var(--pink-d)}
 .pb:active{transform:translateY(2px)}
 
+
+/* ===== 漢字モード ===== */
+.ansbox.kanji{background:linear-gradient(#FFF6FA,#F4FAFF)}
+.ansbox b.chars{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;font-size:0;margin-top:4px}
+.ansbox b.chars i{font-style:normal;font-size:30px;line-height:1;color:var(--pink-d);
+  background:#fff;border:2px dashed #FFC7DB;border-radius:12px;padding:9px 7px;min-width:46px;
+  text-align:center;box-shadow:0 2px 0 #F6E2EC}
+.ansbox b.chars i.kana{font-size:22px;color:#A98BB4;border-style:solid;border-color:#EEE2EC;
+  padding:13px 6px}
+.kcheck{margin:12px 0 0;background:#FFF7E4;border-radius:16px;padding:11px 14px;
+  font-size:13px;line-height:1.8;color:#8A6A1E;font-weight:700;text-align:center}
+.kcheck b{color:#C77B1A}
+.judge.k .j{font-size:12.5px}
+.btn.kanji{background:linear-gradient(118deg,#FF9BB8,#FFC48A);box-shadow:0 6px 0 #E0899F}
+.btn.kanji:active{box-shadow:0 2px 0 #E0899F}
 </style>
 </head>
 <body>
 <header>
   <div class="hd">
     <button onclick="go('home')">
-      <p class="sub">11／9 学力テスト・11／13 社会科テスト</p>
+      <p class="sub" id="hdSub">社会のテスト対策</p>
       <h1>にじいろ社会ノート</h1>
     </button>
     <div id="hdScore"></div>
@@ -404,7 +419,12 @@ const UNITS = {
   zukei  :{name:"図から答える",          ic:"🖼️", col:"#FFAFC9", dk:"#E2789A"},
   mSan   :{name:"地図｜山地・山脈・高地",ic:"🏔️", col:"#7FC9EC", dk:"#54A6CC"},
   mHei   :{name:"地図｜平野・盆地",      ic:"🌾", col:"#B4A8F5", dk:"#8B7DDB"},
-  mKawa  :{name:"地図｜川",              ic:"💧", col:"#E29BE8", dk:"#BE74C6"}
+  mKawa  :{name:"地図｜川",              ic:"💧", col:"#E29BE8", dk:"#BE74C6"},
+  suisan :{name:"日本の水産業",            ic:"🐟", col:"#7FC9EC", dk:"#3E8FBA"},
+  shokuryo:{name:"これからの食料生産",     ic:"🍚", col:"#9EDCA8", dk:"#4F9E6C"},
+  shiryo :{name:"グラフ・数字をおぼえる",  ic:"📊", col:"#FFC48A", dk:"#D98A3C"},
+  kijutsu2:{name:"記述（水産業・食料生産）",ic:"✍️", col:"#C9BCF7", dk:"#8B7DDB"},
+  mGyo   :{name:"地図｜おもな漁港",        ic:"⚓", col:"#8ED3E8", dk:"#4FA5C0"}
 };
 
 /* --- 書き取り問題 ---
@@ -574,7 +594,83 @@ const Q = [
 ["kijutsu","過疎の地域で、買い物がむずかしくなるのはなぜですか。","お客が少ないため、商店が閉店してしまうから。","","kijutsu","練習しよう4(3)！"],
 ["kijutsu","東京都へ通勤・通学する人が多いことでおこりやすい問題を1つ書きましょう。","朝夕の通勤・通学ラッシュ（交通じゅうたい）。","","kijutsu","練習しよう4(2)②！"],
 ["kijutsu","過密地域でおこる問題を1つ書きましょう。","人々の移動による交通じゅうたい。","","kijutsu","ほかに「大量に発生するごみ」「災害時のひなん対策」でもよい。"],
-["kijutsu","北海道の帯広市で、屋外にスケートリンクをつくることができるのはなぜですか。","冬の気温がとても低いから。","","kijutsu","練習しよう3(4)！"]
+["kijutsu","北海道の帯広市で、屋外にスケートリンクをつくることができるのはなぜですか。","冬の気温がとても低いから。","","kijutsu","練習しよう3(4)！"],
+
+/* ===== 12／8 日本の水産業（問題集14・単元テスト14） ===== */
+["suisan","日本のように、まわりを海に囲まれた国を何といいますか。","海洋国［島国］","かいようこく／しまぐに","kanji","日本は海に囲まれているので、昔から漁業がさかん。"],
+["suisan","暖流と寒流が出合う海域を何といいますか。","潮目［潮境］","しおめ／しおざかい","kanji","「潮」はしお。プランクトンが多く、よい漁場になる。"],
+["suisan","潮目になっていて、世界三大漁場の1つがある海岸はどこですか。","三陸海岸","さんりくかいがん","kanji","青森県南部から宮城県にかけての海岸。"],
+["suisan","三陸海岸の南部にみられる、天然の良港となる入り組んだ海岸地形を何といいますか。","リアス海岸","りあすかいがん","any","せまい湾が複雑に入り組んでいる。漁港が多い。"],
+["suisan","日本の太平洋側を南から流れる暖流を何といいますか。","日本海流［黒潮］","にほんかいりゅう／くろしお","kanji","暖流＝南から来る。9／14と11／13で2回まちがえたところ！"],
+["suisan","日本の太平洋側を北から流れる寒流を何といいますか。","千島海流［親潮］","ちしまかいりゅう／おやしお","kanji","寒流＝北から来る。「親」はおや。これを「日本海流」と書いて×だった！"],
+["suisan","日本海を南から北へ流れる暖流を何といいますか。","対馬海流","つしまかいりゅう","kanji","日本海がわの暖流。"],
+["suisan","日本海を北から南へ流れる寒流を何といいますか。","リマン海流","りまんかいりゅう","any","日本海がわの寒流。"],
+["suisan","日本から遠い海洋で、マグロやカツオなどをとる漁業を何といいますか。","遠洋漁業","えんようぎょぎょう","kanji","1970年代まで日本の漁業の中心だった。"],
+["suisan","2〜3日で帰ってこられる日本の近海で、10トン以上の船を使って行う漁業を何といいますか。","沖合漁業","おきあいぎょぎょう","kanji","1970年代以降、日本の漁業の中心。"],
+["suisan","日帰りできる沿岸の海で、10トン未満の船を使って行う漁業を何といいますか。","沿岸漁業","えんがんぎょぎょう","kanji","「沿岸」はえんがん。"],
+["suisan","魚・貝・海そうなどを、大きくなるまで施設内で人工的に育てる漁業を何といいますか。","養殖漁業","ようしょくぎょぎょう","kanji","海で行うものを海面養殖業という。"],
+["suisan","海で行う養殖漁業をとくに何といいますか。","海面養殖業","かいめんようしょくぎょう","kanji","ノリ・ワカメ・カキ・ホタテ・ブリなど。"],
+["suisan","たまごからふ化させた稚魚や稚貝をある程度まで育ててから川や海に放し、自然のなかで成長したあとでとる漁業を何といいますか。","栽培漁業","さいばいぎょぎょう","kanji","「栽培」はさいばい。養殖とのちがいに注意！"],
+["suisan","養殖漁業や栽培漁業をまとめて何といいますか。","育てる漁業","そだてるぎょぎょう","any","とる漁業に対する言い方。"],
+["suisan","遠洋漁業・沖合漁業・沿岸漁業をまとめて何といいますか。","とる漁業","とるぎょぎょう","any","育てる漁業に対する言い方。単元テスト14の(2)！"],
+["suisan","1970年代に世界各国が設定した、沿岸から200海里以内の資源の権利が認められる水域を何といいますか。","排他的経済水域","はいたてきけいざいすいいき","kanji","これで遠洋漁業の漁かく量が大きく減った。"],
+["suisan","排他的経済水域は、沿岸から何海里以内ですか。","200海里","にひゃくかいり","any","約370km。"],
+["suisan","排他的経済水域が設定されて、最も大きなえいきょうを受けた漁業は何ですか。","遠洋漁業","えんようぎょぎょう","kanji","遠くの海で漁ができなくなった。"],
+["suisan","1970年代以降、日本の漁業の中心となった漁業は何ですか。","沖合漁業","おきあいぎょぎょう","kanji","1980年代半ばまで漁かく量がふえ続けた。"],
+["suisan","日本の近海に広がる、魚や海そうが育ちやすい水深200mまでの海底を何といいますか。","大陸だな","たいりくだな","any","太陽の光がとどき、プランクトンが豊富。"],
+["suisan","漁業を行う人が中心となって植林を行い、回復をはかっている森を何といいますか。","漁民の森","ぎょみんのもり","kanji","単元テスト14の(5)！"],
+["suisan","世界で日本が最大の消費国となっていて、完全養殖に成功した魚は何ですか。","マグロ","まぐろ","any","世界的に数がへっているため保護の動きがある。"],
+["suisan","1990年代ごろから漁かく量が減り続けているため、魚介類の何が増加しましたか。","輸入","ゆにゅう","kanji","日本は世界有数の魚介類の輸入国。"],
+["suisan","日本の漁かく量が減った最も大きな原因は、魚のとりすぎで何が減少したからですか。","漁業資源","ぎょぎょうしげん","kanji","資源を守るため、育てる漁業の拡大が必要。"],
+["suisan","漁業で働く人のなかで、割合がふえているのは何歳以上の男性ですか。","60歳","ろくじゅっさい","any","漁業で働く人は減り、高齢化が問題。"],
+["suisan","大きなあみで魚のむれを囲んでとる漁法を何といいますか。","まきあみ漁法","まきあみぎょほう","any","確認しようの「さまざまな漁法」に出ている。"],
+["suisan","長いなわにたくさんの釣り針をつけてとる漁法を何といいますか。","はえなわ漁法","はえなわぎょほう","any","確認しようの「さまざまな漁法」に出ている。"],
+["suisan","1本の釣りざおで1ぴきずつつり上げる漁法を何といいますか。","一本釣り漁法","いっぽんづりぎょほう","any","カツオなどでよく使われる。"],
+
+/* ===== 12／8 これからの食料生産（問題集15・単元テスト15） ===== */
+["shokuryo","国内で消費された食料のうち、国内で生産されている量の割合を何といいますか。","食料自給率","しょくりょうじきゅうりつ","kanji","単元テスト15の(1)！「自給率」が書けるように。"],
+["shokuryo","日本の食料自給率はおよそ何％ですか。","約40％","やくよんじゅっぱーせんと","any","先進国のなかでは非常に低い。半分以上を輸入している。"],
+["shokuryo","外国から運ばれてくる食料の量に、移動距離をかけた数値を何といいますか。","フードマイレージ","ふーどまいれーじ","any","小さいほど効率がよい。日本は大きい。"],
+["shokuryo","農薬や化学肥料を使わずに行う栽培を何といいますか。","有機栽培","ゆうきさいばい","kanji","輸入農産物との差別化をはかるため。"],
+["shokuryo","農産物がどのような栽培方法でつくられ、どんな経路で運ばれてきたかがわかるしくみを何といいますか。","トレーサビリティ","とれーさびりてぃ","any","安全性を高めるためのしくみ。"],
+["shokuryo","日本の農業が、輸入農産物に対して高めようとしているのは農産物の何ですか。","安全性","あんぜんせい","kanji","価格で競争するのではなく、安全性で差別化する。"],
+["shokuryo","技術の進歩によって、別の遺伝子を組みこんでつくられた作物を何といいますか。","遺伝子組み換え作物","いでんしくみかえさくもつ","any","害虫がつかない、収かく量が多いなどの利点がある。"],
+["shokuryo","世界で食料不足に苦しんでいる人が多いのは、発展途上国と先進国のどちらですか。","発展途上国","はってんとじょうこく","kanji","単元テスト15の2(1)！"],
+["shokuryo","世界で食料不足に苦しんでいる人は、およそ何億人ですか。","約8億2800万人","やくはちおくにせんはっぴゃくまんにん","any","世界人口の増加でさらなる食料不足が予想されている。"],
+["shokuryo","世界で穀物が食用以外に使われているのは、何に使われているからですか。","家畜の飼料［えさ］","かちくのしりょう／えさ","kanji","肉を得るための家畜のえさが増えると、食用の穀物が不足する。"],
+["shokuryo","地元で生産した食料を地元で積極的に消費しようという動きを何といいますか。","地産地消","ちさんちしょう","kanji","単元テスト15の2(3)！食料自給率を高める取り組み。"],
+["shokuryo","本来食べられるのにすてられてしまう食品を何といいますか。","食品ロス","しょくひんろす","any","日本人1人あたり年間約41kg。"],
+["shokuryo","輸入農産物は、相手国が何になった場合に輸入できなくなるおそれがありますか。","不作","ふさく","kanji","確認しよう1の⑥！"],
+["shokuryo","日本人が長く主食としてきた作物は何ですか。","米","こめ","kanji","自給率98％。食べる量は大きくへっている。"],
+["shokuryo","パンやパスタ、うどんの原料となる作物は何ですか。","小麦","こむぎ","kanji","自給率17％。多くをアメリカから輸入している。"],
+["shokuryo","1960年度から2020年度の間に、日本人が食べる量が最もふえたものは何ですか。","牛乳・乳製品","ぎゅうにゅう・にゅうせいひん","kanji","61g→258g。酪農によって生産される。"],
+["shokuryo","1960年度から2020年度の間に、日本人が食べる量が最もへったものは何ですか。","米","こめ","kanji","315g→139g。パンやめんを食べる人がふえたため。"],
+["shokuryo","1960年代ごろから、パンやめんなどを米のかわりに食べる人がふえたことを、食の何といいますか。","食の多様化","しょくのたようか","any","肉・たまご・牛乳など動物性の食品もふえた。"],
+["shokuryo","日本の食料品輸入額のうち、最も割合が大きいのは何類ですか。","魚介類","ぎょかいるい","kanji","23.0％。次いで肉類22.8％。"],
+["shokuryo","食料自給率を高めるために、わたしたちにできることを2つのうち1つ書きましょう。","地産地消を進める","ちさんちしょうをすすめる","any","もう1つは「食品ロスをへらす」。"],
+
+/* ===== 12／8 グラフ・数字をおぼえる ===== */
+["shiryo","米の食料自給率は約何％ですか。","98％","きゅうじゅうはちぱーせんと","any","ほぼ国内でまかなえている。"],
+["shiryo","小麦の食料自給率は約何％ですか。","17％","じゅうななぱーせんと","any","だいず7％とならんで、とても低い。"],
+["shiryo","だいずの食料自給率は約何％ですか。","7％","ななぱーせんと","any","いちばん低い。アメリカから76％を輸入。"],
+["shiryo","野菜の食料自給率は約何％ですか。","80％","はちじゅっぱーせんと","any","米の98％の次に高い。"],
+["shiryo","くだものの食料自給率は約何％ですか。","39％","さんじゅうきゅうぱーせんと","any","肉類53％・魚介類58％よりも低い。"],
+["shiryo","小麦の輸入相手国で、最も割合が大きい国はどこですか。","アメリカ合衆国","あめりかがっしゅうこく","any","44％。次いでカナダ35％、オーストラリア21％。"],
+["shiryo","たまねぎの輸入の95％をしめている国はどこですか。","中国","ちゅうごく","kanji","たまねぎ23.5万tのうち95％。"],
+["shiryo","牛肉の輸入相手国で、最も割合が大きい国はどこですか。","オーストラリア","おーすとらりあ","any","41％。次いでアメリカ合衆国40％。確認しよう⑥！"],
+["shiryo","日本の食料品輸入額のうち、魚介類は何％ですか。","23.0％","にじゅうさんぱーせんと","any","いちばん大きい割合。"],
+["shiryo","日本人1人あたりの食品ロスは、1年間で約何kgですか。","約41kg","やくよんじゅういちきろぐらむ","any","1人あたりの米の消費量51kgに近い量。"],
+
+/* ===== 12／8 記述（水産業・食料生産） ===== */
+["kijutsu2","日本人が魚介類を多く食べている理由を、日本の国土のようすに注目して書きましょう。","海に囲まれ、魚介類が豊富にとれるから。","","kijutsu","練習しよう14の1(3)！「海に囲まれ」から書き出す。"],
+["kijutsu2","漁業の仕事をする人が植樹活動を行う理由を書きましょう。","森林は川や海に栄養分をもたらし、魚がよく育つようになるから。","","kijutsu","練習しよう14の3(6)！「漁民の森」の話。"],
+["kijutsu2","漁業資源を守るために、今後どのようなことに取り組む必要がありますか。","育てる漁業を拡大する。","","kijutsu","「森を育てるなど、魚がよく育つ環境をつくる。」でもよい。"],
+["kijutsu2","遺伝子組み換え作物の問題点として考えられることを書きましょう。","安全性に不安がある。","","kijutsu","練習しよう15の3(5)！利点は「害虫がつかない・収かく量が多い」。"],
+["kijutsu2","国内産の野菜と輸入野菜の価格には、どのようなちがいがありますか。","国内産の野菜のほうが、輸入野菜よりも価格が高い。","","kijutsu","練習しよう15の4(1)！"],
+["kijutsu2","家畜をふやすことが、発展途上国の人々の食料不足をまねくおそれがあるのはなぜですか。","家畜のえさとして穀物が大量に消費されてしまうから。","","kijutsu","練習しよう15の4(3)！"],
+["kijutsu2","日本の農業と漁業に共通する問題点を書きましょう。","働く人の数がへり、高齢者の割合がふえていること。","","kijutsu","思考力のとびら2(1)！どちらも同じ問題をかかえている。"],
+["kijutsu2","各県がブランド米を育てる理由を書きましょう。","商品（米）の差別化をはかるため。","","kijutsu","思考力のとびら2(2)！「差別化」がキーワード。"],
+["kijutsu2","日本で農産物の栽培に費用がかかりやすい理由を書きましょう。","日本は農家1人あたりの農地面積が小さいことから、効率が悪くなり、栽培に費用がかかりやすいから。","","kijutsu","思考力のとびら3(2)！日本1.9ha、オーストラリア1115.3ha。"],
 ];
 
 /* --- 雨温図を見て書く [AMEの番号, 問題文, こたえ, よみ, しゅるい, かいせつ] --- */
@@ -606,7 +702,15 @@ const FIGQ = [
 ["kairyu","地図のウの海流の名前を書きましょう。","千島海流［親潮］","ちしまかいりゅう／おやしお","kanji","北から流れてくる寒流。9／14でまちがえたところ！"],
 ["kairyu","地図のエの海流の名前を書きましょう。","リマン海流","りまんかいりゅう","any","日本海を北から南へ流れる寒流。"],
 ["kairyu","地図のア〜エのうち、暖流はどれとどれですか。","アとイ","","any","南から流れてくるのが暖流。ア＝対馬海流、イ＝日本海流。"],
-["fossa","地図のア〜エのうち、フォッサマグナの西のはしはどれですか。","ウ","","any","糸魚川（新潟県）－静岡をむすぶ線。"]
+["fossa","地図のア〜エのうち、フォッサマグナの西のはしはどれですか。","ウ","","any","糸魚川（新潟県）－静岡をむすぶ線。"],
+/* ===== 12／8 海流の地図（単元テスト14の大問1(3)がこの形） ===== */
+["kairyu","地図のアの海流の名前を、漢字で書きましょう。","対馬海流","つしまかいりゅう","kanji","日本海を南から北へ流れる暖流。","suisan"],
+["kairyu","地図のイの海流の名前を、漢字で書きましょう。","日本海流［黒潮］","にほんかいりゅう／くろしお","kanji","太平洋を南から北へ流れる暖流。","suisan"],
+["kairyu","地図のウの海流の名前を、漢字で書きましょう。","千島海流［親潮］","ちしまかいりゅう／おやしお","kanji","北から流れてくる寒流。11／13でここを「日本海流」と書いて×！","suisan"],
+["kairyu","地図のエの海流の名前を書きましょう。","リマン海流","りまんかいりゅう","any","日本海を北から南へ流れる寒流。","suisan"],
+["kairyu","地図のア〜エのうち、暖流はどれとどれですか。","アとイ","","any","南から流れてくるのが暖流。ア＝対馬海流、イ＝日本海流。","suisan"],
+["kairyu","地図のア〜エのうち、寒流はどれとどれですか。","ウとエ","","any","北から流れてくるのが寒流。ウ＝千島海流、エ＝リマン海流。","suisan"],
+["kairyu","イの海流とウの海流が出合う海域を何といいますか。漢字で書きましょう。","潮目［潮境］","しおめ／しおざかい","kanji","三陸海岸の沖合い。世界三大漁場の1つ。","suisan"]
 ];
 
 /* --- にたものチェック（ペア弁別）
@@ -721,7 +825,39 @@ const PAIRS = [
   ["筑紫平野を流れる九州最大の川",1]]],
 ["高原野菜","水田単作",[
   ["嬬恋村のキャベツ",0],
-  ["夏でもすずしい高地でつくる",0]]]
+  ["夏でもすずしい高地でつくる",0]]],
+["養殖漁業","栽培漁業",[
+  ["さいごまで施設の中で育ててとる",0],
+  ["とちゅうで川や海に放し、自然のなかで育ててからとる",1],
+  ["ノリ・ワカメ・カキ・ホタテ・ブリなど",0]]],
+["とる漁業","育てる漁業",[
+  ["遠洋漁業・沖合漁業・沿岸漁業",0],
+  ["養殖漁業・栽培漁業",1]]],
+["遠洋漁業","沖合漁業",[
+  ["日本から遠い海でマグロ・カツオをとる",0],
+  ["2〜3日で帰れる日本の近海、10トン以上の船",1],
+  ["排他的経済水域の設定で いちばん減った",0],
+  ["1970年代以降、日本の漁業の中心",1]]],
+["沖合漁業","沿岸漁業",[
+  ["10トン以上の船を使う",0],
+  ["日帰りできる沿岸の海、10トン未満の船",1]]],
+["潮目","大陸だな",[
+  ["暖流と寒流が出合う海域",0],
+  ["水深200mまでの、魚が育ちやすい海底",1]]],
+["食料自給率","フードマイレージ",[
+  ["国内で消費した食料のうち、国内で生産した割合",0],
+  ["食料の量に 移動きょりを かけた数値",1]]],
+["有機栽培","トレーサビリティ",[
+  ["農薬や化学肥料を使わない栽培",0],
+  ["どうつくられ、どう運ばれたかが わかるしくみ",1]]],
+["地産地消","食品ロス",[
+  ["地元でつくったものを 地元で食べる",0],
+  ["食べられるのに すてられてしまう食品",1]]],
+["米","小麦",[
+  ["自給率98％。日本人の主食",0],
+  ["自給率17％。パンやめんの原料",1],
+  ["1960年から 食べる量がへった",0],
+  ["1960年から 食べる量がふえた",1]]]
 ];
 
 /* --- 人口みつどの計算 [問題文, こたえ, たんい, かいせつ] --- */
@@ -790,7 +926,17 @@ const GEO = [
 ["淀川","よどがわ","mKawa",34.8,135.6,"琵琶湖から大阪平野へ流れる。"],
 ["紀ノ川","きのかわ","mKawa",34.2,135.4,"紀伊半島の北部を西へ流れる。"],
 ["吉野川","よしのがわ","mKawa",34.05,134.2,"四国を東西に流れる。"],
-["筑後川","ちくごがわ","mKawa",33.3,130.6,"筑紫平野を流れる九州最大の川。"]
+["筑後川","ちくごがわ","mKawa",33.3,130.6,"筑紫平野を流れる九州最大の川。"],
+// おもな漁港（12／8テスト）
+["釧路","くしろ","mGyo",42.98,144.38,"北海道の南東部。タラ類・サンマ。「釧」は11／13で書けなかった字！"],
+["根室","ねむろ","mGyo",43.33,145.58,"北海道の東のはし。サンマ・タラ類。"],
+["八戸","はちのへ","mGyo",40.52,141.49,"青森県。スルメイカ・アカイカ。"],
+["気仙沼","けせんぬま","mGyo",38.91,141.57,"宮城県。カツオ類・カジキ類。確認しようの④！"],
+["石巻","いしのまき","mGyo",38.43,141.30,"宮城県。カツオ類・スルメイカ・マサバ。"],
+["銚子","ちょうし","mGyo",35.73,140.83,"千葉県。カタクチイワシ・マイワシ・マサバ。確認しようの⑥！"],
+["焼津","やいづ","mGyo",34.87,138.32,"静岡県。カツオ類・マグロ類。確認しようの⑦！"],
+["境","さかい","mGyo",35.54,133.23,"鳥取県の境港。ベニズワイガニ・サバ類・アジ類。確認しようの⑤！"],
+["枕崎","まくらざき","mGyo",31.27,130.30,"鹿児島県。カツオ類。"]
 ];
 /* --- 雨温図データ [都市, 気候区分, 年平均気温, 年降水量, 月ごとの気温, 月ごとの降水量] --- */
 const AME=[
@@ -858,7 +1004,7 @@ GEO.forEach((g,i)=>ITEMS.push({id:"g"+i,unit:g[2],kind:"map",geo:i,
   text:"地図の★のところの名前を、漢字で書きましょう。",ans:g[0],yomi:g[1],need:"kanji",exp:g[5]}));
 AMEQ.forEach((a,i)=>ITEMS.push({id:"a"+i,unit:"ame",kind:"ame",ame:a[0],
   text:a[1],ans:a[2],yomi:a[3],need:a[4],exp:a[5]}));
-FIGQ.forEach((f,i)=>ITEMS.push({id:"f"+i,unit:"zukei",kind:"fig",fig:f[0],
+FIGQ.forEach((f,i)=>ITEMS.push({id:"f"+i,unit:f[6]||"zukei",kind:"fig",fig:f[0],
   text:f[1],ans:f[2],yomi:f[3],need:f[4],exp:f[5]}));
 const byId=id=>ITEMS.find(x=>x.id===id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -966,10 +1112,12 @@ function dayCheck(){const t=todayStr(); if(S.day!==t){S.day=t;S.step=0;S.extra=0
 /* 11／9 学力テスト・11／13 社会科テスト に合わせて中身を切りかえる */
 const U_GAKU=["kokudo","chikei","kikou","takahiku","atatakai","todofu","sekai","ame","zukei","kijutsu","mSan","mHei","mKawa"];
 const U_SHAKAI=["bunka","jinko","kijutsu"];
+const U_SUISAN=["suisan","shokuryo","shiryo","kijutsu2","mGyo"];
 const U_ALL=Object.keys(UNITS);
 function phase(){const t=todayStr();
   if(t<="2026-11-09")return "A";   /* 学力テスト当日の朝まで */
   if(t<="2026-11-13")return "B";   /* 社会科テスト当日の朝まで */
+  if(t<="2026-12-08")return "D";   /* 12／8 水産業・食料生産 当日の朝まで */
   return "C";}
 function missions(){
   const p=phase();
@@ -985,6 +1133,11 @@ function missions(){
       d:"11／13の 社会科テストの ところ（文化と生活・人口）から 5もん。"},
     {k:"kei",ic:"🧮",t:"人口みつどの計算",s:"5もん・やく3ふん",
       d:"人口 ÷ 面積。テストに ぜったい出るところ！"}];
+  if(p==="D")return [pair,
+    {k:"write",ic:"✍️",t:"かきとり",s:"5もん・やく5ふん",units:U_SUISAN,
+      d:"12／8の テストの ところ（水産業・これからの食料生産）から 5もん。"},
+    {k:"kan",ic:"🈷️",t:"漢字チェック",s:"5もん・やく5ふん",units:U_SUISAN,
+      d:"11／13は 漢字が書けなくて 6こ落としました。ここが いちばん 点になります。"}];
   return [pair,
     {k:"write",ic:"✍️",t:"かきとり",s:"5もん・やく5ふん",units:U_ALL,
       d:"まだ おぼえていない ところから 5もん。"},
@@ -992,30 +1145,33 @@ function missions(){
       d:"きょう まちがえたものを もう一回。"}];
 }
 const untouchedIn=u=>ITEMS.filter(i=>i.unit===u&&!(S.m[i.id]>0)).length;
+function phaseUnits(){const p=phase();
+  return p==="A"?U_GAKU:p==="B"?U_SHAKAI:p==="D"?U_SUISAN:U_ALL;}
 function weakestUnit(){
-  const p=phase(), list=(p==="B"?U_SHAKAI:p==="A"?U_GAKU:U_ALL);
+  const p=phase(), list=phaseUnits();
   let best=null;
   list.forEach(u=>{ if(!UNITS[u])return;
     const n=untouchedIn(u); if(remainIn(u)>0&&(!best||n>best.n))best={u:u,n:n,r:remainIn(u)};});
   return best;
 }
 /* テスト前日・当日は「おわり」で止めない */
+const PHASE_GOAL={A:"2026-11-09",B:"2026-11-13",D:"2026-12-08"};
 function daysLeft(){
-  const p=phase(); if(p==="C")return null;
-  const goal=p==="A"?"2026-11-09":"2026-11-13";
-  return Math.round((new Date(goal)-new Date(todayStr()))/86400000);
+  const g=PHASE_GOAL[phase()]; if(!g)return null;
+  return Math.round((new Date(g)-new Date(todayStr()))/86400000);
 }
 let missionRun=-1;
 function startMission(){
   dayCheck();
   const ms=missions(), i=S.step;
   if(i>=ms.length){missionRun=-1;
-    const u=(ms[1]&&ms[1].units)||U_ALL;
+    const u=phaseUnits();
     S.extra=(S.extra||0)+1; save();
     start({type:"units",units:u,n:5,label:"🔥 おかわり"});return;}
   const t=ms[i]; missionRun=i;
   if(t.k==="pair"){startPair();return;}
   if(t.k==="kei"){startKei();return;}
+  if(t.k==="kan"){start({type:"kanji",units:t.units,n:5,label:t.ic+" "+t.t});return;}
   if(t.k==="last"&&wrongCount()>0){start({type:"review",n:5,label:t.ic+" "+t.t});return;}
   start({type:"units",units:t.units,n:5,label:t.ic+" "+t.t});
 }
@@ -1024,7 +1180,7 @@ function missionDone(kind){
   if(missionRun!==S.step||S.step>=ms.length){missionRun=-1;return;}
   const want=ms[S.step].k;
   const hit=(want==="pair"&&kind==="pair")||(want==="kei"&&kind==="kei")
-          ||((want==="write"||want==="last")&&kind==="write");
+          ||((want==="write"||want==="last"||want==="kan")&&kind==="write");
   if(hit){
     S.step++;
     if(S.step>=ms.length&&S.bonusDay!==todayStr()){S.bonusDay=todayStr();addXP(15);
@@ -1046,6 +1202,8 @@ function start(m){
   else if(m.type==="review")pool=wrongIds().map(byId);
   else if(m.type==="osusume")pool=ITEMS.filter(i=>lvOf(i.id)<MASTER);
   else if(m.type==="units")pool=ITEMS.filter(i=>m.units.indexOf(i.unit)>=0&&lvOf(i.id)<MASTER);
+  else if(m.type==="kanji")pool=ITEMS.filter(i=>i.need==="kanji"&&lvOf(i.id)<MASTER
+      &&(!m.units||m.units.indexOf(i.unit)>=0));
   if(!pool||!pool.length){missionRun=-1;
     flashMsg="このセットは ぜんぶ おぼえたよ！🏆 ほかのところを やってみよう。";render();return;}
   mode=m; deck=pickPool(pool,m.n||5); idx=0; answered=false; strokes=[];
@@ -1060,10 +1218,15 @@ function judge(k){
     delete S.wrong[id];
     addXP(mode.type==="review"?3:2);
     const th=padThumb();
-    if(th){S.proof.push({id:id,d:th,t:Date.now()}); if(S.proof.length>30)S.proof=S.proof.slice(-30);}
+    if(th){S.proof.push({id:id,d:th,t:Date.now(),k:(it.need==="kanji"?1:0)});
+      /* 漢字の証こは残し、あふれたら漢字でないものから消す */
+      while(S.proof.length>30){
+        let i=S.proof.findIndex(x=>!x.k); if(i<0)i=0; S.proof.splice(i,1);}}
     sess.ok++;
   }else if(k===1){
     S.wrong[id]=1; sess.mid++;
+    /* 漢字モードでは △ でレベルを1つもどす（1字ちがいでもテストでは×） */
+    if(mode.type==="kanji")S.m[id]=Math.max(0,lvOf(id)-1);
     addXP(1);
   }else{
     S.m[id]=0; S.wrong[id]=1; sess.ng++;
@@ -1520,6 +1683,11 @@ function petCard(){
 /* =========================================================
    11. えがく
    ========================================================= */
+/* こたえを 1文字ずつ マスに分けて見せる（漢字モード用） */
+function charCells(a){
+  return a.split("").map(c=>/[\s]/.test(c)?"":
+    `<i class="${/[ぁ-んァ-ヶー［］（）・/]/.test(c)?"kana":""}">${c}</i>`).join("");
+}
 const NEEDLABEL={kanji:'<span class="need k">漢字で書く</span>',any:'<span class="need a">ひらがなでもOK</span>',kijutsu:'<span class="need j">文で書く</span>'};
 
 function unitBtn(u){
@@ -1552,17 +1720,14 @@ function fmtMs(ms){return (ms/1000).toFixed(1)+"びょう";}
 function missionCard(){
   const ms=missions(), i=S.step, n=ms.length;
   const dots=ms.map((_,k)=>`<i class="${k<i?"on":k===i?"now":""}"></i>`).join("");
-  const sub={A:"11／9（月）学力テストまで",B:"11／13（金）社会科テストまで",C:"きょうの れんしゅう"}[phase()];
+  const sub={A:"11／9（月）学力テストまで",B:"11／13（金）社会科テストまで",
+             D:"12／8（火）社会科テストまで",C:"きょうの れんしゅう"}[phase()];
   let left="";
-  if(phase()!=="C"){
-    const goal=phase()==="A"?"2026-11-09":"2026-11-13";
-    const d=Math.round((new Date(goal)-new Date(todayStr()))/86400000);
-    left=d>0?`あと ${d}日`:"きょう 本番！";
-  }
+  {const d=daysLeft(); if(d!==null)left=d>0?`あと ${d}日`:"きょう 本番！";}
   if(i>=n){
-    const d=daysLeft(), urgent=(d!==null&&d<=1), w=weakestUnit(), ex=S.extra||0;
+    const d=daysLeft(), urgent=(d!==null&&d<=6), w=weakestUnit(), ex=S.extra||0;
     const head = urgent
-      ? `3つ クリア！🎉<br><span class="urg">${d<=0?"テストは きょう。":"テストは あした。"}もう1セット やっておこう！</span>`
+      ? `3つ クリア！🎉<br><span class="urg">${d<=0?"テストは きょう。":d<=1?"テストは あした。":"テストまで あと"+d+"日。"}もう1セット やっておこう！</span>`
       : `ぜんぶ おわり！<br>きょうは もう だいじょうぶ 🎉`;
     let more=`<button class="btn mstart more" onclick="startMission()">${urgent?"🔥 もう5もん やる（テストに出るところ）":"✨ もっとやる（おかわり5もん）"}</button>`;
     if(w)more+=`<button class="btn soft wide pickone" onclick='start({type:"unit",unit:"${w.u}",n:5})'>
@@ -1589,6 +1754,10 @@ function missionCard(){
 
 function render(){
   const fm=flashMsg; flashMsg=null;
+  const hsub=document.getElementById("hdSub");
+  if(hsub){const d=daysLeft(),nm={A:"11／9（月）学力テスト",B:"11／13（金）社会科テスト",
+      D:"12／8（火）社会科テスト"}[phase()];
+    hsub.textContent = nm ? nm+(d>0?"まで あと"+d+"日":"は きょう！") : "社会のテスト対策";}
   const hd=document.getElementById("hdScore");
   hd.innerHTML=`<div class="best pts"><small>🍬 あめ</small><b>${(S.pts||0).toLocaleString("ja-JP")}</b></div>`;
   let h="";
@@ -1622,12 +1791,17 @@ function render(){
       <span class="nhead"><span class="nspark">✨</span>🔁 まちがいなおし${wc?`<span class="badge">${wc}もん</span>`:""}</span>
       <span class="s">${wc?`ここが いちばん 点がのびるところ！ ◎をつけたら そつぎょう🎓 あめも <b>🍬3こ</b> ともらえる`:`いまは カラッポ！🎉 △や×をつけると ここに あつまって、あめが <b>🍬3こ</b> もらえるよ`}</span></button>`;
 
-    h+=`<h2 class="sec">🎎 11／13のテストはんい</h2>`;
+    h+=`<h2 class="sec">🐟 12／8のテストはんい</h2>`;
+    ["suisan","shokuryo","shiryo","kijutsu2","mGyo"].forEach(u=>h+=unitBtn(u));
+    h+=`<button class="btn kanji" onclick='start({type:"kanji",units:U_SUISAN,n:5,label:"🈷️ 漢字チェック"})'>🈷️ 漢字チェック（5もん）
+      <span class="s">12／8に出る 漢字だけ。1文字ずつ 合っているか たしかめます。</span></button>`;
+
+    h+=`<h2 class="sec">🎎 11／13のテストはんい（おわったところ）</h2>`;
     ["bunka","jinko"].forEach(u=>h+=unitBtn(u));
     h+=`<button class="btn mint" onclick="startKei()">🧮 人口みつどの 計算（5もん）
       <span class="s">人口密度＝人口÷面積。数字を おして こたえよう。</span></button>`;
 
-    h+=`<h2 class="sec">🗾 11／9の学力テストはんい</h2>`;
+    h+=`<h2 class="sec">🗾 11／9の学力テストはんい（おわったところ）</h2>`;
     ["kokudo","chikei","kikou","takahiku","atatakai","todofu","sekai"].forEach(u=>h+=unitBtn(u));
 
     h+=`<h2 class="sec">📊 グラフ・図を読む</h2>`;
@@ -1635,6 +1809,10 @@ function render(){
 
     h+=`<h2 class="sec">✍️ 記述（文で答える）</h2>`;
     h+=unitBtn("kijutsu");
+
+    h+=`<h2 class="sec">🈷️ 漢字だけ まとめて</h2>`;
+    h+=`<button class="btn kanji" onclick='start({type:"kanji",n:5,label:"🈷️ 漢字チェック（ぜんぶ）"})'>🈷️ 漢字チェック（ぜんぶの単元から）
+      <span class="s">これまでの 漢字もんだいから 5もん。齢・琉・釧 のような字を もう一度。</span></button>`;
 
     h+=`<h2 class="sec">🗺 地図（漢字で書く）</h2>`;
     ["mSan","mHei","mKawa"].forEach(u=>h+=unitBtn(u));
@@ -1654,8 +1832,12 @@ function render(){
     h+=`<details class="fold"><summary>📋 テストの日と はんい</summary>
       <p class="muted" style="margin:10px 0 6px"><b>11／9（月）学力テスト</b><br>
       まとめ（地図／わたしたちのくらし／都道府県／世界の国々／日本の国土／日本の地形／高い土地と低い土地／日本の気候／あたたかい土地と寒い土地）</p>
-      <p class="muted" style="margin:0"><b>11／13（金）社会科テスト</b><br>
-      もんだい集 P.53〜65「9 日本の文化と生活」「10 日本の人口」</p></details>`;
+      <p class="muted" style="margin:0 0 6px"><b>11／13（金）社会科テスト</b><br>
+      もんだい集 P.53〜65「9 日本の文化と生活」「10 日本の人口」</p>
+      <p class="muted" style="margin:0"><b>12／8（火）社会科テスト ←いまここ</b><br>
+      未来を支える食料生産「水産業のさかんな地域」「これからの食料生産」<br>
+      教科書 P.88〜105・P.112〜121／資料集 P.52〜61・70〜73<br>
+      課題：もんだい集 P.84〜97（14・15）＋ 単元テスト 14・15 を 当日ていしゅつ</p></details>`;
 
     h+=`<p class="muted center" style="margin-top:16px">これまでに といたもんだい：${S.done}もん</p>`;
   }
@@ -1680,6 +1862,7 @@ function render(){
     h+=`<div class="card"><h2>🏔️ 山地・山脈・高地</h2>${listTable("mSan")}</div>`;
     h+=`<div class="card"><h2>🌾 平野・盆地</h2>${listTable("mHei")}</div>`;
     h+=`<div class="card"><h2>💧 川</h2>${listTable("mKawa")}</div>`;
+    h+=`<div class="card"><h2>⚓ おもな漁港（12／8テスト）</h2>${listTable("mGyo")}</div>`;
     h+=`<button class="homebtn" onclick="go('home')">🏠 ホームにもどる</button>`;
   }
 
@@ -1703,18 +1886,28 @@ function render(){
     if(!answered){
       h+=`<button class="btn" onclick="reveal()" style="text-align:center">かけた！ こたえを見る 👀</button>`;
     }else{
-      h+=`<div class="ansbox pop"><small>こたえ</small>
-        <b class="${it.need==="kijutsu"?"long":""}">${it.ans}</b>
-        ${it.yomi?`<span class="yomi2">${it.yomi}</span>`:""}</div>`;
+      const km=(mode.type==="kanji");
+      if(km){
+        h+=`<div class="ansbox kanji pop"><small>こたえ</small>
+          <b class="chars">${charCells(it.ans)}</b>
+          ${it.yomi?`<span class="yomi2">${it.yomi}</span>`:""}</div>`;
+        h+=`<p class="kcheck">☝️ 1文字ずつ ゆびでなぞって、じぶんの字と くらべてね。<br>
+          <b>とめ・はね・点の数</b>まで 合っていますか？</p>`;
+      }else{
+        h+=`<div class="ansbox pop"><small>こたえ</small>
+          <b class="${it.need==="kijutsu"?"long":""}">${it.ans}</b>
+          ${it.yomi?`<span class="yomi2">${it.yomi}</span>`:""}</div>`;
+      }
       h+=`<div class="exp"><b>🍯 かいせつ</b>${it.exp}</div>`;
-      h+=`<p class="jlead">じぶんの字と 見くらべよう。どうだった？</p>
-        <div class="judge">
-          <button class="j ok" onclick="judge(2)"><b>◎</b>かけた</button>
-          <button class="j mid" onclick="judge(1)"><b>△</b>おしい</button>
-          <button class="j ng" onclick="judge(0)"><b>×</b>かけなかった</button>
+      h+=`<p class="jlead">${km?"ぜんぶの字が 合っていた？":"じぶんの字と 見くらべよう。どうだった？"}</p>
+        <div class="judge${km?" k":""}">
+          <button class="j ok" onclick="judge(2)"><b>◎</b>${km?"ぜんぶ合ってた":"かけた"}</button>
+          <button class="j mid" onclick="judge(1)"><b>△</b>${km?"1字ちがった":"おしい"}</button>
+          <button class="j ng" onclick="judge(0)"><b>×</b>${km?"書けなかった":"かけなかった"}</button>
         </div>
         <p class="muted center" style="font-size:12.5px;margin:10px 0 0">
-        ${it.need==="kanji"?"漢字でまちがえずに書けたときだけ ◎ にしてね。":"いみが合っていれば ◎ でOK。"}</p>`;
+        ${km?"テストでは 1字ちがうだけで ×。△ にしても はずかしくないよ。":
+          it.need==="kanji"?"漢字でまちがえずに書けたときだけ ◎ にしてね。":"いみが合っていれば ◎ でOK。"}</p>`;
     }
     h+=`<button class="homebtn quit" onclick="go('home')">🏠 やめて ホームにもどる</button>`;
   }
